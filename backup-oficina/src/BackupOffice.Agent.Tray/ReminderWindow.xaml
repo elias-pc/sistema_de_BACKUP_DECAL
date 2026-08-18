@@ -1,0 +1,21 @@
+<Window x:Class="BackupOffice.Agent.Tray.ReminderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Respaldo semanal" Height="285" Width="520"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Topmost="True">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="Respaldo semanal de la oficina" FontSize="23" FontWeight="SemiBold" />
+        <TextBlock Grid.Row="1" Margin="0,18,0,18" TextWrapping="Wrap" FontSize="15"
+                   Text="El respaldo comenzará después de las 6:00 p. m. Guarde su trabajo, cierre Microsoft Outlook y deje la computadora encendida. El equipo se apagará automáticamente al finalizar." />
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cerrar Outlook ahora" Padding="16,9" Margin="4" Click="CloseOutlook_Click" />
+            <Button Content="Entendido" Padding="16,9" Margin="4" IsDefault="True" Click="Dismiss_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
