@@ -1,0 +1,26 @@
+name: build-windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "**" ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build and publish
+        shell: pwsh
+        run: .\build\Build.ps1 -Configuration Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BackupOffice-Windows-Pilot
+          path: |
+            artifacts/packages/BackupOffice-Server-Pilot.zip
+            artifacts/packages/BackupOffice-Agent-Pilot.zip
+            artifacts/packages/BackupOffice-Pilot-SHA256.txt

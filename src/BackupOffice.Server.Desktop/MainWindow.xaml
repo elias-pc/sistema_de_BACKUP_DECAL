@@ -1,0 +1,360 @@
+<Window x:Class="BackupOffice.Server.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Backup Oficina" Height="760" Width="1260"
+        MinHeight="650" MinWidth="1024"
+        Background="{StaticResource PanelBackgroundBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="224" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" Padding="16">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="Backup Oficina" Foreground="White" FontSize="21"
+                               FontWeight="SemiBold" Margin="10,10,0,4" />
+                    <TextBlock Text="Centro de administración" Foreground="#93A4BD"
+                               Margin="10,0,0,24" />
+
+                    <Button x:Name="SummaryNavButton" Content="Resumen"
+                            Style="{StaticResource NavButtonStyle}" Click="SummaryNav_Click" />
+                    <Button x:Name="DevicesNavButton" Content="Equipos"
+                            Style="{StaticResource NavButtonStyle}" Click="DevicesNav_Click" />
+                    <Button x:Name="ScheduleNavButton" Content="Programación"
+                            Style="{StaticResource NavButtonStyle}" Click="ScheduleNav_Click" />
+                    <Button x:Name="HistoryNavButton" Content="Historial"
+                            Style="{StaticResource NavButtonStyle}" Click="HistoryNav_Click" />
+                    <Button x:Name="AlertsNavButton" Content="Alertas"
+                            Style="{StaticResource NavButtonStyle}" Click="AlertsNav_Click" />
+                    <Button x:Name="SettingsNavButton" Content="Configuración"
+                            Style="{StaticResource NavButtonStyle}" Click="SettingsNav_Click" />
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" Background="#202D43" CornerRadius="8"
+                        Padding="12" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Servicio central" Foreground="#93A4BD" FontSize="11" />
+                        <TextBlock Text="{Binding ConnectionLabel}" Foreground="White"
+                                   FontWeight="SemiBold" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="24,20,24,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,18">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="{Binding PageTitle}" FontSize="27" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding PageSubtitle}" Foreground="{StaticResource MutedTextBrush}"
+                               Margin="0,3,0,0" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Comprobar preparación" Click="CheckReadiness_Click" />
+                    <Button Content="Respaldar ahora" Click="RunBackup_Click" />
+                    <Button Content="Actualizar" Click="Refresh_Click"
+                            Style="{StaticResource PrimaryButtonStyle}" />
+                </StackPanel>
+            </DockPanel>
+
+            <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedPageIndex}"
+                        Background="Transparent" BorderThickness="0">
+                <TabControl.Template>
+                    <ControlTemplate TargetType="TabControl">
+                        <ContentPresenter ContentSource="SelectedContent" />
+                    </ControlTemplate>
+                </TabControl.Template>
+
+                <TabItem>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,16">
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Equipos activos" Foreground="{StaticResource MutedTextBrush}" />
+                                    <TextBlock Text="{Binding ActiveCount}" FontSize="30" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource CardStyle}" Margin="4,0">
+                                <StackPanel>
+                                    <TextBlock Text="Conectados" Foreground="{StaticResource MutedTextBrush}" />
+                                    <TextBlock Text="{Binding OnlineCount}" FontSize="30" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource CardStyle}" Margin="4,0">
+                                <StackPanel>
+                                    <TextBlock Text="Requieren atención" Foreground="{StaticResource MutedTextBrush}" />
+                                    <TextBlock Text="{Binding WarningCount}" FontSize="30" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource CardStyle}" Margin="8,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Alertas pendientes" Foreground="{StaticResource MutedTextBrush}" />
+                                    <TextBlock Text="{Binding UnacknowledgedAlertCount}" FontSize="30" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="Estado de los equipos" FontSize="17" FontWeight="SemiBold"
+                                               Margin="0,0,0,12" />
+                                    <DataGrid Grid.Row="1" ItemsSource="{Binding Devices}"
+                                              SelectedItem="{Binding SelectedDevice}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="Equipo" Binding="{Binding DisplayName}" Width="*" />
+                                            <DataGridTextColumn Header="Usuario" Binding="{Binding WindowsUser}" Width="*" />
+                                            <DataGridCheckBoxColumn Header="En línea" Binding="{Binding IsOnline}" Width="70" />
+                                            <DataGridTextColumn Header="Estado" Binding="{Binding CurrentState}" Width="120" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="8,0,0,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="Alertas recientes" FontSize="17" FontWeight="SemiBold"
+                                               Margin="0,0,0,12" />
+                                    <ListBox Grid.Row="1" ItemsSource="{Binding Alerts}" BorderThickness="0"
+                                             SelectedItem="{Binding SelectedAlert}">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="2,5">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding DeviceName}" Foreground="{StaticResource MutedTextBrush}" />
+                                                    <TextBlock Text="{Binding CreatedAtUtc, StringFormat={}{0:dd/MM HH:mm}}"
+                                                               Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <Button Grid.Row="2" Content="Ver todas las alertas" HorizontalAlignment="Left"
+                                            Margin="0,12,0,0" Click="AlertsNav_Click" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem>
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                                <TextBlock Text="Equipos registrados" FontSize="17" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" />
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Content="Activar / desactivar" Click="ToggleDeviceActive_Click" />
+                                    <Button Content="Recordar cierre" Click="SendReminder_Click" />
+                                    <Button Content="Cerrar Outlook" Click="CloseOutlook_Click" />
+                                </StackPanel>
+                            </DockPanel>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Devices}"
+                                      SelectedItem="{Binding SelectedDevice}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Equipo" Binding="{Binding DisplayName}" Width="*" />
+                                    <DataGridTextColumn Header="Nombre Windows" Binding="{Binding MachineName}" Width="*" />
+                                    <DataGridTextColumn Header="Usuario" Binding="{Binding WindowsUser}" Width="*" />
+                                    <DataGridTextColumn Header="IP" Binding="{Binding IpAddress}" Width="125" />
+                                    <DataGridCheckBoxColumn Header="Activo" Binding="{Binding IsActive}" Width="65" />
+                                    <DataGridCheckBoxColumn Header="En línea" Binding="{Binding IsOnline}" Width="70" />
+                                    <DataGridCheckBoxColumn Header="Outlook" Binding="{Binding OutlookRunning}" Width="70" />
+                                    <DataGridCheckBoxColumn Header="Escritorio" Binding="{Binding DesktopFound}" Width="75" />
+                                    <DataGridCheckBoxColumn Header="PST" Binding="{Binding PstFound}" Width="55" />
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding CurrentState}" Width="115" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+                            <Border Style="{StaticResource CardStyle}" Width="800">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="220" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.ColumnSpan="2" Text="Horario semanal" FontSize="18"
+                                               FontWeight="SemiBold" Margin="0,0,0,18" />
+                                    <TextBlock Grid.Row="1" Text="Día de ejecución" VerticalAlignment="Center" />
+                                    <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding ScheduleDays}"
+                                              DisplayMemberPath="Label" SelectedItem="{Binding SelectedScheduleDay}"
+                                              Margin="0,4" />
+                                    <TextBlock Grid.Row="2" Text="Hora del recordatorio" VerticalAlignment="Center" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ReminderTimeText}"
+                                             Margin="0,4" ToolTip="Formato: HH:mm" />
+                                    <TextBlock Grid.Row="3" Text="Hora de inicio" VerticalAlignment="Center" />
+                                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding StartTimeText}"
+                                             Margin="0,4" ToolTip="Formato: HH:mm" />
+                                    <TextBlock Grid.Row="4" Text="Segundo intento (minutos)" VerticalAlignment="Center" />
+                                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding RetryDelayText}" Margin="0,4" />
+                                    <TextBlock Grid.Row="5" Text="Hora límite" VerticalAlignment="Center" />
+                                    <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding CutoffTimeText}"
+                                             Margin="0,4" ToolTip="Formato: HH:mm" />
+                                    <TextBlock Grid.Row="6" Text="Equipos simultáneos" VerticalAlignment="Center" />
+                                    <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding MaxConcurrentDevicesText}"
+                                             Margin="0,4" />
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}" Width="800" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Comportamiento" FontSize="18" FontWeight="SemiBold"
+                                               Margin="0,0,0,14" />
+                                    <CheckBox Content="Programación habilitada" IsChecked="{Binding ScheduleEnabled}"
+                                              Margin="0,5" />
+                                    <CheckBox Content="Apagar el equipo después de un respaldo exitoso"
+                                              IsChecked="{Binding ShutdownAfterSuccess}" Margin="0,5" />
+                                    <CheckBox Content="Dejar encendido después de dos intentos fallidos"
+                                              IsChecked="{Binding LeaveOnAfterTwoFailures}" Margin="0,5" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                        <Button Content="Guardar programación" Click="SaveSchedule_Click"
+                                                Style="{StaticResource PrimaryButtonStyle}" Margin="0" />
+                                        <Button Content="Recargar" Click="ReloadSchedule_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem>
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Últimos 100 respaldos" FontSize="17" FontWeight="SemiBold"
+                                       Margin="0,0,0,12" />
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Jobs}"
+                                      SelectedItem="{Binding SelectedJob}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Fecha" Binding="{Binding SnapshotDate}" Width="105" />
+                                    <DataGridTextColumn Header="Origen" Binding="{Binding TriggerType}" Width="90" />
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding Status}" Width="105" />
+                                    <DataGridTextColumn Header="Creado" Binding="{Binding CreatedAtUtc, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="145" />
+                                    <DataGridTextColumn Header="Equipos" Binding="{Binding DeviceCount}" Width="70" />
+                                    <DataGridTextColumn Header="Correctos" Binding="{Binding SucceededCount}" Width="75" />
+                                    <DataGridTextColumn Header="Fallidos" Binding="{Binding FailedCount}" Width="70" />
+                                    <DataGridTextColumn Header="Bytes" Binding="{Binding TotalBytes, StringFormat={}{0:N0}}" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <TabItem>
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                                <TextBlock Text="Alertas del sistema" FontSize="17" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" />
+                                <Button DockPanel.Dock="Right" Content="Marcar como revisada"
+                                        Click="AcknowledgeAlert_Click" />
+                            </DockPanel>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Alerts}"
+                                      SelectedItem="{Binding SelectedAlert}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Fecha" Binding="{Binding CreatedAtUtc, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="145" />
+                                    <DataGridTextColumn Header="Nivel" Binding="{Binding Severity}" Width="85" />
+                                    <DataGridTextColumn Header="Equipo" Binding="{Binding DeviceName}" Width="130" />
+                                    <DataGridTextColumn Header="Título" Binding="{Binding Title}" Width="180" />
+                                    <DataGridTextColumn Header="Detalle" Binding="{Binding Message}" Width="*" />
+                                    <DataGridCheckBoxColumn Header="Revisada" Binding="{Binding Acknowledged}" Width="70" />
+                                    <DataGridCheckBoxColumn Header="Correo" Binding="{Binding EmailSent}" Width="60" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <TabItem>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+                            <Border Style="{StaticResource CardStyle}" Width="800">
+                                <StackPanel>
+                                    <TextBlock Text="Conexión con el servicio" FontSize="18" FontWeight="SemiBold" />
+                                    <TextBlock Text="Dirección HTTPS local del coordinador de respaldos."
+                                               Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,14" />
+                                    <TextBlock Text="Dirección del servidor" Margin="0,0,0,5" />
+                                    <TextBox Text="{Binding ServerBaseUrl, UpdateSourceTrigger=PropertyChanged}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                        <Button Content="Guardar configuración" Click="SaveSettings_Click"
+                                                Style="{StaticResource PrimaryButtonStyle}" Margin="0" />
+                                        <Button Content="Probar conexión" Click="TestConnection_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}" Width="800" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Información local" FontSize="18" FontWeight="SemiBold"
+                                               Margin="0,0,0,12" />
+                                    <TextBlock Text="Archivo de configuración" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding SettingsFilePath}" TextWrapping="Wrap"
+                                               Foreground="{StaticResource MutedTextBrush}" Margin="0,3,0,12" />
+                                    <TextBlock Text="Actualización automática" FontWeight="SemiBold" />
+                                    <TextBlock Text="Cada 15 segundos mientras el panel esté abierto."
+                                               Foreground="{StaticResource MutedTextBrush}" Margin="0,3,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+
+            <Border Grid.Row="2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0"
+                    Margin="0,14,0,0" Padding="2,10,0,0">
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource MutedTextBrush}"
+                           TextTrimming="CharacterEllipsis" />
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

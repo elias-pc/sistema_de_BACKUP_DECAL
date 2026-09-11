@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BackupOffice.Contracts", "src\BackupOffice.Contracts\BackupOffice.Contracts.csproj", "{1EB76B82-B72A-4A3C-A4B5-409B30C22803}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BackupOffice.Server.Service", "src\BackupOffice.Server.Service\BackupOffice.Server.Service.csproj", "{2A72B8B8-D979-4C15-B12A-D7BDF114762E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BackupOffice.Server.Desktop", "src\BackupOffice.Server.Desktop\BackupOffice.Server.Desktop.csproj", "{9A040772-BE13-4A1E-8BE6-6FA5511B7C9D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BackupOffice.Agent.Service", "src\BackupOffice.Agent.Service\BackupOffice.Agent.Service.csproj", "{2EFC999B-14C8-42E2-A9BC-F89A35E9C29C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BackupOffice.Agent.Tray", "src\BackupOffice.Agent.Tray\BackupOffice.Agent.Tray.csproj", "{E36E29A7-E0EF-4C42-9D0B-44DA0C64EA97}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BackupOffice.Server.Service.Tests", "tests\BackupOffice.Server.Service.Tests\BackupOffice.Server.Service.Tests.csproj", "{A3A8D135-7DA6-40CE-9170-3E7E08E2B134}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1EB76B82-B72A-4A3C-A4B5-409B30C22803}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EB76B82-B72A-4A3C-A4B5-409B30C22803}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EB76B82-B72A-4A3C-A4B5-409B30C22803}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EB76B82-B72A-4A3C-A4B5-409B30C22803}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A72B8B8-D979-4C15-B12A-D7BDF114762E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A72B8B8-D979-4C15-B12A-D7BDF114762E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A72B8B8-D979-4C15-B12A-D7BDF114762E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A72B8B8-D979-4C15-B12A-D7BDF114762E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A040772-BE13-4A1E-8BE6-6FA5511B7C9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A040772-BE13-4A1E-8BE6-6FA5511B7C9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A040772-BE13-4A1E-8BE6-6FA5511B7C9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A040772-BE13-4A1E-8BE6-6FA5511B7C9D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2EFC999B-14C8-42E2-A9BC-F89A35E9C29C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2EFC999B-14C8-42E2-A9BC-F89A35E9C29C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2EFC999B-14C8-42E2-A9BC-F89A35E9C29C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2EFC999B-14C8-42E2-A9BC-F89A35E9C29C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E36E29A7-E0EF-4C42-9D0B-44DA0C64EA97}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E36E29A7-E0EF-4C42-9D0B-44DA0C64EA97}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E36E29A7-E0EF-4C42-9D0B-44DA0C64EA97}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E36E29A7-E0EF-4C42-9D0B-44DA0C64EA97}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A3A8D135-7DA6-40CE-9170-3E7E08E2B134}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3A8D135-7DA6-40CE-9170-3E7E08E2B134}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3A8D135-7DA6-40CE-9170-3E7E08E2B134}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3A8D135-7DA6-40CE-9170-3E7E08E2B134}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
